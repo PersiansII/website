@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+---
+<Layout
+  title="Contact"
+  description="Get in touch with Adam Král."
+>
+  <Nav />
+
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <h1>
+          <span class="lang-cs">Kontakt</span>
+          <span class="lang-en">Contact</span>
+        </h1>
+        <p class="subtitle">
+          <span class="lang-cs">Napište mi nebo mě najděte na sociálních sítích.</span>
+          <span class="lang-en">Send me a message or find me on social media.</span>
+        </p>
+      </div>
+
+      <ul class="contact-list" style="padding-bottom: 4rem;">
+        <li>
+          <span class="contact-label">Email</span>
+          <a href="mailto:adam@adamkral.cz">adam@adamkral.cz</a>
+        </li>
+        <li>
+          <span class="contact-label">LinkedIn</span>
+          <a href="https://www.linkedin.com/in/adamkral" target="_blank" rel="noopener">linkedin.com/in/adamkral</a>
+        </li>
+        <li>
+          <span class="contact-label">X / Twitter</span>
+          <a href="https://twitter.com/adamkralcz" target="_blank" rel="noopener">@adamkralcz</a>
+        </li>
+        <li>
+          <span class="contact-label">Kurzor Krů</span>
+          <a href="https://kurzorkru.cz" target="_blank" rel="noopener">kurzorkru.cz</a>
+        </li>
+      </ul>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

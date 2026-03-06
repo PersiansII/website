@@ -1,0 +1,43 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map(post => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+---
+<Layout title={post.data.title} description={post.data.excerpt}>
+  <Nav />
+
+  <main>
+    <div class="container">
+      <a href="/blog" class="back-link">
+        <span class="lang-cs">← Zpět na blog</span>
+        <span class="lang-en">← Back to blog</span>
+      </a>
+
+      <div class="post-header">
+        <div class="post-meta">
+          <time>{post.data.date.toLocaleDateString('cs-CZ', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
+          <span class="post-lang">{post.data.lang}</span>
+        </div>
+        <h1>{post.data.title}</h1>
+      </div>
+
+      <div class="post-content">
+        <Content />
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

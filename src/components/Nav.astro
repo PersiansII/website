@@ -1,0 +1,25 @@
+---
+const links = [
+  { href: '/about',   cs: 'O mně',  en: 'About'   },
+  { href: '/blog',    cs: 'Blog',   en: 'Blog'     },
+  { href: '/contact', cs: 'Kontakt',en: 'Contact'  },
+];
+---
+<nav>
+  <div class="container">
+    <a href="/" class="nav-logo">Adam Král</a>
+    <ul class="nav-links">
+      {links.map(link => (
+        <li>
+          <a href={link.href}>
+            <span class="lang-cs">{link.cs}</span>
+            <span class="lang-en">{link.en}</span>
+          </a>
+        </li>
+      ))}
+      <li>
+        <button id="lang-toggle" class="lang-toggle" aria-label="Toggle language">EN</button>
+      </li>
+    </ul>
+  </div>
+</nav>

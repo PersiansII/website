@@ -1,0 +1,57 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Adam Král – AI educator, content creator.' } = Astro.props;
+---
+<!doctype html>
+<html lang="cs" data-lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title} · Adam Král</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Immediately apply saved language preference to avoid flash -->
+    <script is:inline>
+      (function () {
+        const lang = localStorage.getItem('lang') || 'cs';
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.lang = lang === 'cs' ? 'cs' : 'en';
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      // Language toggle logic
+      function initLangToggle() {
+        const btn = document.getElementById('lang-toggle');
+        if (!btn) return;
+
+        function updateBtn(lang: string) {
+          btn.textContent = lang === 'cs' ? 'EN' : 'CS';
+          btn.title = lang === 'cs' ? 'Switch to English' : 'Přepnout do češtiny';
+        }
+
+        const current = document.documentElement.getAttribute('data-lang') || 'cs';
+        updateBtn(current);
+
+        btn.addEventListener('click', () => {
+          const next = document.documentElement.getAttribute('data-lang') === 'cs' ? 'en' : 'cs';
+          document.documentElement.setAttribute('data-lang', next);
+          document.documentElement.lang = next === 'cs' ? 'cs' : 'en';
+          localStorage.setItem('lang', next);
+          updateBtn(next);
+        });
+      }
+
+      initLangToggle();
+    </script>
+  </body>
+</html>

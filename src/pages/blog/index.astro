@@ -1,0 +1,46 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Layout title="Blog">
+  <Nav />
+
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <h1>Blog</h1>
+        <p class="subtitle">
+          <span class="lang-cs">Myšlenky o AI, vzdělávání a tvorbě obsahu.</span>
+          <span class="lang-en">Thoughts on AI, education, and content creation.</span>
+        </p>
+      </div>
+
+      {posts.length === 0 ? (
+        <p style="color:var(--secondary); padding-bottom:4rem;">
+          <span class="lang-cs">Zatím žádné příspěvky.</span>
+          <span class="lang-en">No posts yet.</span>
+        </p>
+      ) : (
+        <ul class="post-list" style="padding-bottom: 4rem;">
+          {posts.map(post => (
+            <li class="post-item">
+              <div class="post-meta">
+                <time>{post.data.date.toLocaleDateString('cs-CZ', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
+                <span class="post-lang">{post.data.lang}</span>
+              </div>
+              <h2><a href={`/blog/${post.slug}`}>{post.data.title}</a></h2>
+              <p>{post.data.excerpt}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
